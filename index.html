@@ -25,6 +25,26 @@
     </div>
 
     <div class="bloque">
+      <h2>Tiempos</h2>
+      <div class="ajuste">
+        <span>Duración de la partida</span>
+        <div class="paso">
+          <button type="button" data-ajuste="duracion" data-d="-1" aria-label="Menos tiempo">−</button>
+          <output id="val-duracion">2:00</output>
+          <button type="button" data-ajuste="duracion" data-d="1" aria-label="Más tiempo">+</button>
+        </div>
+      </div>
+      <div class="ajuste">
+        <span>Cuenta antes de empezar</span>
+        <div class="paso">
+          <button type="button" data-ajuste="cuenta" data-d="-1" aria-label="Menos segundos">−</button>
+          <output id="val-cuenta">5 s</output>
+          <button type="button" data-ajuste="cuenta" data-d="1" aria-label="Más segundos">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque">
       <h2>Categorías <button id="todas" class="enlace" type="button">todas</button></h2>
       <div id="categorias" class="chips"></div>
     </div>

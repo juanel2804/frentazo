@@ -3,16 +3,16 @@
 
   const NIVELES = {
     casual: {
-      nombre: 'Casual', detalle: '2 min · pases sin límite · palabras comunes',
-      tiempo: 120, pases: Infinity, restaAlPasar: false
+      nombre: 'Casual', detalle: 'pases sin límite · palabras comunes',
+      pases: Infinity, restaAlPasar: false
     },
     dificil: {
-      nombre: 'Difícil', detalle: '2 min · 3 pases · casi todo palabras duras',
-      tiempo: 120, pases: 3, restaAlPasar: false
+      nombre: 'Difícil', detalle: '3 pases · casi todo palabras duras',
+      pases: 3, restaAlPasar: false
     },
     pesadilla: {
-      nombre: 'Pesadilla', detalle: '2 min · 1 pase · pasar te quita un punto · solo lo más duro',
-      tiempo: 120, pases: 1, restaAlPasar: true
+      nombre: 'Pesadilla', detalle: '1 pase · pasar te quita un punto · solo lo más duro',
+      pases: 1, restaAlPasar: true
     }
   };
 
@@ -22,7 +22,10 @@
   const UMBRAL_PASAR = 0.5;
   const ZONA_NEUTRA = 0.25;
   const DURACION_RETRO = 750;
-  const SEGUNDOS_CUENTA = 5;
+  const LIMITES = {
+    duracion: { min: 30, max: 600, paso: 30, defecto: 120 },
+    cuenta: { min: 3, max: 15, paso: 1, defecto: 5 }
+  };
 
   const $ = (sel) => document.querySelector(sel);
   const pantallas = ['menu', 'listo', 'juego', 'fin'].reduce((acc, id) => (acc[id] = $('#' + id), acc), {});
@@ -31,6 +34,8 @@
   const estado = {
     nivel: NIVELES[guardado.nivel] ? guardado.nivel : 'dificil',
     cats: new Set((guardado.cats || CATEGORIAS.map((c) => c.id)).filter((id) => CATEGORIAS.some((c) => c.id === id))),
+    duracion: acotar('duracion', guardado.duracion),
+    cuenta: acotar('cuenta', guardado.cuenta),
     fase: 'menu',
     mazo: [],
     palabra: '',
@@ -52,6 +57,30 @@
   let audio = null;
   let wakeLock = null;
 
+  function acotar(clave, valor) {
+    const l = LIMITES[clave];
+    const n = Number(valor);
+    return Number.isFinite(n) ? Math.min(l.max, Math.max(l.min, Math.round(n))) : l.defecto;
+  }
+  function formatoAjuste(clave) {
+    const n = estado[clave];
+    return clave === 'cuenta' ? n + ' s' : Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+  }
+  function pintarAjustes() {
+    for (const clave of Object.keys(LIMITES)) $('#val-' + clave).textContent = formatoAjuste(clave);
+  }
+  function iniciarAjustes() {
+    document.querySelectorAll('[data-ajuste]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const clave = b.dataset.ajuste;
+        estado[clave] = acotar(clave, estado[clave] + Number(b.dataset.d) * LIMITES[clave].paso);
+        guardarAjustes();
+        pintarAjustes();
+      });
+    });
+    pintarAjustes();
+  }
+
   function leer(clave, defecto) {
     try { return JSON.parse(localStorage.getItem(clave)) ?? defecto; } catch { return defecto; }
   }
@@ -59,7 +88,7 @@
     try { localStorage.setItem(clave, JSON.stringify(valor)); } catch { /* modo privado */ }
   }
   function guardarAjustes() {
-    escribir('frentazo.ajustes', { nivel: estado.nivel, cats: [...estado.cats] });
+    escribir('frentazo.ajustes', { nivel: estado.nivel, cats: [...estado.cats], duracion: estado.duracion, cuenta: estado.cuenta });
   }
 
   function barajar(lista) {
@@ -272,7 +301,7 @@
     $('#aviso-sensor').hidden = true;
     mostrar('listo');
 
-    let n = SEGUNDOS_CUENTA;
+    let n = estado.cuenta;
     $('#cuenta').textContent = n;
     sonidos.cuenta();
     clearInterval(relojCuenta);
@@ -285,7 +314,7 @@
       }
       $('#cuenta').textContent = n;
       sonidos.cuenta();
-      if (n === SEGUNDOS_CUENTA - 2 && !sensorVisto) $('#aviso-sensor').hidden = false;
+      if (n === estado.cuenta - 2 && !sensorVisto) $('#aviso-sensor').hidden = false;
     }, 1000);
   }
 
@@ -296,7 +325,7 @@
     estado.pases = nivel.pases;
     estado.aciertos = [];
     estado.pasadas = [];
-    estado.finTiempo = performance.now() + nivel.tiempo * 1000;
+    estado.finTiempo = performance.now() + estado.duracion * 1000;
     armado = false;
     bloqueoHasta = 0;
 
@@ -446,4 +475,5 @@
 
   pintarNiveles();
   pintarCategorias();
+  iniciarAjustes();
 })();
