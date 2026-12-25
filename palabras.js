@@ -4,15 +4,11 @@ const CATEGORIAS = [
     id: 'redes',
     nombre: 'Internet y redes',
     comun: [
-      'Selfie', 'Meme', 'Influencer', 'Stalkear', 'Filtro', 'Viral', 'Streamer', 'Podcast',
-      'Spoiler', 'Hater', 'Emoji', 'Reels', 'Tendencia', 'Seguidor', 'Historia de Instagram',
-      'Dejar en visto', 'Cringe', 'Tiktokero', 'Contraseña', 'Captura de pantalla'
+      'Selfie', 'Meme', 'Influencer', 'Filtro', 'Viral', 'Streamer', 'Podcast',
+      'Spoiler', 'Emoji', 'Reels', 'Tendencia', 'Seguidor', 'Historia de Instagram', 'Contraseña', 'Captura de pantalla'
     ],
     dificil: [
-      'Shadowban', 'Doomscrolling', 'Clickbait', 'Algoritmo', 'Deepfake', 'Shippear', 'Fanfic',
-      'Rizz', 'Brainrot', 'Gatekeep', 'Unboxing', 'Storytime', 'Mejores amigos', 'Hilo de Twitter',
-      'Cuenta fantasma', 'Cancelar a alguien', 'Crossover', 'Colaboración', 'Remix', 'Ratio',
-      'Rage bait', 'Perfil falso', 'Tráfico orgánico'
+      'Shadowban', 'Doomscrolling', 'Clickbait', 'Algoritmo', 'Deepfake', 'Shippear', 'Fanfic', 'Unboxing', 'Storytime', 'Mejores amigos', 'Hilo de Twitter', 'Crossover', 'Colaboración', 'Remix', 'Tráfico orgánico'
     ]
   },
   {
@@ -24,7 +20,7 @@ const CATEGORIAS = [
       'Bad Bunny', 'Peso Pluma', 'Shakira', 'Taylor Swift', 'Karol G', 'Selena Quintanilla'
     ],
     dificil: [
-      'Falsete', 'Vibrato', 'Setlist', 'Soundcheck', 'Roadie', 'Playback', 'Mosh pit', 'Stage diving',
+      'Falsete', 'Vibrato', 'Setlist', 'Soundcheck', 'Roadie', 'Playback',
       'Disco de platino', 'Tamborazo', 'Sonidero', 'Requinto', 'Trío romántico', 'Bolero',
       'Banda sinaloense', 'Desafinar', 'Acústico', 'Bis', 'Café Tacvba', 'Los Ángeles Azules',
       'Bizarrap', 'Rosalía', 'Juan Gabriel', 'Concierto de despedida', 'Cover', 'Sample'
@@ -56,9 +52,9 @@ const CATEGORIAS = [
     ],
     dificil: [
       'Dark Souls', 'Elden Ring', 'Hollow Knight', 'Celeste', 'Undertale', 'Stardew Valley', 'Hades',
-      'Cyberpunk 2077', 'Counter-Strike', 'Dota', 'Camper', 'Respawn', 'Easter egg', 'Glitch',
-      'Gacha', 'Loot box', 'Battle royale', 'Parry', 'Trofeo de platino', 'Rage quit', 'Sandbox',
-      'Metroidvania', 'Roguelike', 'Backseat gamer', 'Jefe final', 'Clutch'
+      'Cyberpunk 2077', 'Counter-Strike', 'Dota', 'Respawn', 'Easter egg', 'Glitch',
+      'Gacha', 'Battle royale', 'Parry', 'Trofeo de platino', 'Sandbox',
+      'Metroidvania', 'Roguelike', 'Jefe final'
     ]
   },
   {
@@ -66,14 +62,11 @@ const CATEGORIAS = [
     nombre: 'Mexicanadas',
     comun: [
       'Tacos al pastor', 'Lucha libre', 'Tianguis', 'Quinceañera', 'Posadas', 'Piñata', 'Día de Muertos',
-      'Tamales', 'Chilaquiles', 'Pozole', 'Alebrije', 'Pesero', 'Chamba', 'Michelada', 'Mercado',
-      'Cantina', 'Mole poblano', 'Elote con todo', 'Chamoy', 'Aguas frescas'
+      'Tamales', 'Chilaquiles', 'Pozole', 'Alebrije', 'Pesero', 'Chamba', 'Mercado', 'Mole poblano', 'Elote con todo', 'Chamoy', 'Aguas frescas'
     ],
-    dificil: [
-      'Cantinflear', 'Chilpayate', 'Aventón', 'Cruda', 'Ahorita', 'Cotorreo', 'Tardeada', 'Pachanga',
-      'Fiado', 'Mañanitas', 'Tlacoyo', 'Huitlacoche', 'Cuetes', 'Vacilar', 'Chismear', 'Rebozo',
-      'Papalote', 'Charro', 'Merolico', 'Rosca de Reyes', 'Gelatina de colores',
-      'Calaverita', 'Pulque', 'Voladores de Papantla'
+    dificil: [ 'Aventón', 'Ahorita', 'Mañanitas', 'Tlacoyo', 'Huitlacoche', 'Cuetes', 'Rebozo',
+      'Papalote', 'Charro', 'Rosca de Reyes', 'Gelatina de colores',
+      'Calaverita', 'Voladores de Papantla'
     ]
   },
   {
@@ -102,7 +95,7 @@ const CATEGORIAS = [
     dificil: [
       'Entropía', 'Paradoja', 'Efecto mariposa', 'Gato de Schrödinger', 'Blockchain', 'Criptomoneda',
       'Déjà vu', 'Placebo', 'Singularidad', 'Fotosíntesis', 'Mitocondria', 'Efecto invernadero',
-      'Teoría de la relatividad', 'Phishing', 'Ley de Murphy', 'Navaja de Ockham',
+      'Teoría de la relatividad', 'Phishing', 'Navaja de Ockham',
       'Dilema del prisionero', 'Sesgo de confirmación', 'Efecto Dunning-Kruger', 'Computación cuántica',
       'Materia oscura', 'Ciberseguridad'
     ]
@@ -111,15 +104,12 @@ const CATEGORIAS = [
     id: 'vida',
     nombre: 'Vida de joven',
     comun: [
-      'Examen sorpresa', 'Tarea de última hora', 'Primera cita', 'Servicio social', 'Cafetería',
-      'Trabajo en equipo', 'Exposición', 'Antro', 'Pasar lista', 'Desvelo', 'Reprobar', 'Mochila',
-      'Fiesta de cumpleaños', 'Quedarse sin batería', 'Ligar', 'Receso', 'Examen final'
+      'Examen sorpresa', 'Tarea de última hora', 'Servicio social', 'Cafetería',
+      'Trabajo en equipo', 'Exposición', 'Pasar lista', 'Mochila',
+      'Fiesta de cumpleaños', 'Quedarse sin batería', 'Receso', 'Examen final'
     ],
-    dificil: [
-      'Red flag', 'Situationship', 'Love bombing', 'Gaslighting', 'Friendzone', 'Crush', 'Procrastinar',
-      'Plantón', 'Doble mensaje', 'Burnout', 'Ansiedad social', 'Síndrome del impostor', 'Breadcrumbing',
-      'Estar en la quiebra', 'Ghostear', 'Soltero por convicción', 'Mudarse a otra ciudad',
-      'Primer sueldo', 'Quedar bien con todos'
+    dificil: [ 'Procrastinar', 'Burnout', 'Ansiedad social', 'Síndrome del impostor', 'Mudarse a otra ciudad',
+      'Primer sueldo'
     ]
   }
 ];

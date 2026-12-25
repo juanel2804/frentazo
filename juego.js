@@ -3,16 +3,16 @@
 
   const NIVELES = {
     casual: {
-      nombre: 'Casual', detalle: '60 s · pases sin límite · palabras comunes',
-      tiempo: 60, pases: Infinity, restaAlPasar: false
+      nombre: 'Casual', detalle: '2 min · pases sin límite · palabras comunes',
+      tiempo: 120, pases: Infinity, restaAlPasar: false
     },
     dificil: {
-      nombre: 'Difícil', detalle: '45 s · 3 pases · casi todo palabras duras',
-      tiempo: 45, pases: 3, restaAlPasar: false
+      nombre: 'Difícil', detalle: '2 min · 3 pases · casi todo palabras duras',
+      tiempo: 120, pases: 3, restaAlPasar: false
     },
     pesadilla: {
-      nombre: 'Pesadilla', detalle: '30 s · 1 pase · pasar te quita un punto · solo lo más duro',
-      tiempo: 30, pases: 1, restaAlPasar: true
+      nombre: 'Pesadilla', detalle: '2 min · 1 pase · pasar te quita un punto · solo lo más duro',
+      tiempo: 120, pases: 1, restaAlPasar: true
     }
   };
 
