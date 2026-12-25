@@ -311,18 +311,8 @@
     tick();
   }
 
-  let ultimoSegundo = null;
   function tick() {
-    const nivel = NIVELES[estado.nivel];
     const resta = Math.max(0, estado.finTiempo - performance.now());
-    const seg = Math.ceil(resta / 1000);
-    $('#barra-tiempo').style.transform = `scaleX(${resta / (nivel.tiempo * 1000)})`;
-    $('#hud-tiempo').textContent = seg;
-    $('#hud-tiempo').classList.toggle('urge', seg <= 5);
-    if (seg !== ultimoSegundo) {
-      ultimoSegundo = seg;
-      if (seg <= 5 && seg > 0) sonidos.tic();
-    }
     if (resta <= 0) terminar();
   }
 
@@ -386,9 +376,7 @@
   function terminar() {
     clearInterval(relojJuego);
     clearTimeout(temporizadorRetro);
-    ultimoSegundo = null;
     pantallas.juego.classList.remove('bien', 'paso');
-    $('#hud-tiempo').classList.remove('urge');
     estado.fase = 'fin';
     sonidos.fin();
     vibrar([120, 60, 120]);
