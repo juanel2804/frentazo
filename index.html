@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#111015">
+  <title>Frentazo · adivina lo que traes en la frente</title>
+  <meta name="description" content="Ponte el cel en la frente, tus amigos te dan pistas y tú adivinas. Se juega inclinando el teléfono: abajo es acierto, arriba es pasar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <section id="menu" class="pantalla activa">
+    <header class="marca">
+      <h1>Frentazo</h1>
+      <p class="lema">El cel en la frente. Ellos dan pistas, tú adivinas.</p>
+    </header>
+
+    <div class="bloque">
+      <h2>Nivel</h2>
+      <div id="niveles" class="niveles" role="radiogroup" aria-label="Nivel"></div>
+    </div>
+
+    <div class="bloque">
+      <h2>Categorías <button id="todas" class="enlace" type="button">todas</button></h2>
+      <div id="categorias" class="chips"></div>
+    </div>
+
+    <p id="aviso-menu" class="aviso" hidden></p>
+    <button id="jugar" class="boton-grande" type="button">Jugar</button>
+
+    <details class="como">
+      <summary>Cómo se juega</summary>
+      <ol>
+        <li>Gira el cel y ponlo en tu frente con la pantalla hacia los demás.</li>
+        <li>Ellos describen o actúan lo que sale, sin decir la palabra.</li>
+        <li>Inclina el cel <b>hacia el piso</b> si adivinaste. <b>Hacia el techo</b> para pasar.</li>
+        <li>Vuelve a ponerlo derecho para que salga la siguiente.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section id="listo" class="pantalla">
+    <p class="pista-chica" id="listo-nivel"></p>
+    <p class="gran-numero" id="cuenta">5</p>
+    <p class="instruccion">Ponte el cel en la frente.<br>Pantalla hacia ellos.</p>
+    <p id="aviso-sensor" class="aviso" hidden>No detecto el giroscopio. Puedes jugar con los botones de abajo o las flechas del teclado.</p>
+  </section>
+
+  <section id="juego" class="pantalla">
+    <div class="barra"><span id="barra-tiempo"></span></div>
+    <div class="hud">
+      <span id="hud-tiempo" class="hud-tiempo">45</span>
+      <span id="hud-pases" class="hud-pases"></span>
+      <span id="hud-puntos" class="hud-puntos">0</span>
+    </div>
+    <div id="zona-palabra" class="zona-palabra">
+      <p id="palabra" class="palabra"></p>
+    </div>
+    <div class="pie">
+      <button id="btn-pasar" type="button" class="mini mini-pasar">Pasar ↑</button>
+      <span class="pie-guia">↓ acierto &nbsp;·&nbsp; ↑ pasar</span>
+      <button id="btn-acierto" type="button" class="mini mini-bien">¡Va! ↓</button>
+    </div>
+  </section>
+
+  <section id="fin" class="pantalla">
+    <div class="fin-cabeza">
+      <p class="pista-chica">Se acabó el tiempo</p>
+      <p class="gran-numero" id="fin-puntos">0</p>
+      <p id="fin-mejor" class="pista-chica"></p>
+    </div>
+    <div class="fin-listas">
+      <div>
+        <h2>Acertadas</h2>
+        <ul id="lista-bien"></ul>
+      </div>
+      <div>
+        <h2>Pasadas</h2>
+        <ul id="lista-paso"></ul>
+      </div>
+    </div>
+    <div class="fin-botones">
+      <button id="otra" class="boton-grande" type="button">Otra ronda</button>
+      <button id="al-menu" class="boton-claro" type="button">Cambiar nivel</button>
+    </div>
+  </section>
+
+  <script src="palabras.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>
